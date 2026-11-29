@@ -18,9 +18,8 @@
     --page:       1080px;
 }
 
-@media (prefers-color-scheme: light) {
-    :root {
-        --bg:        #f6f8fb;
+/* light: picked with the header button, or from the system when nothing is picked */
+:root[data-theme="light"] { --bg:        #f6f8fb;
         --bg-raise:  #ffffff;
         --bg-sink:   #e9eef4;
         --line:      #dbe2ea;
@@ -28,8 +27,17 @@
         --ink-soft:  #55605a;
         --ink-faint: #868f89;
         --pitch:     #2a6db0;
-        --pitch-dim: #1f5a94;
-    }
+        --pitch-dim: #1f5a94; }
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) { --bg:        #f6f8fb;
+        --bg-raise:  #ffffff;
+        --bg-sink:   #e9eef4;
+        --line:      #dbe2ea;
+        --ink:       #10150f;
+        --ink-soft:  #55605a;
+        --ink-faint: #868f89;
+        --pitch:     #2a6db0;
+        --pitch-dim: #1f5a94; }
 }
 
 * { box-sizing: border-box; }
@@ -234,7 +242,11 @@ footer a { color: var(--ink-soft); }
 
 /* Crossleaf: kullanım alanı sayfaları */
 .prose .cta { justify-content: flex-start; margin: 30px 0 8px; }
-@media (prefers-color-scheme: light) { .btn-primary { color: #fff; } }
+/* light: picked with the header button, or from the system when nothing is picked */
+:root[data-theme="light"] .btn-primary { color: #fff; }
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) .btn-primary { color: #fff; }
+}
 .prose .note { font-size: 14px; color: var(--ink-faint); border-left: 3px solid var(--line); padding-left: 14px; }
 footer nav a { white-space: nowrap; }
 @media (max-width: 760px) { footer nav { margin-left: 0; flex-wrap: wrap; } }
